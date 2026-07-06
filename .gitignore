@@ -39,6 +39,11 @@ testem.log
 /typings
 __screenshots__/
 
+# Local environment
+.env
+public/app-config.json
+src/environments/environment.ts
+
 # System files
 .DS_Store
 Thumbs.db
