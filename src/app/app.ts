@@ -25,7 +25,7 @@ export class App implements OnInit {
   protected readonly error = signal('');
 
   ngOnInit(): void {
-    this.http.get<AppConfig>('/app-config.json').subscribe({
+    this.http.get<AppConfig>('app-config.json').subscribe({
       next: (config) => this.loadForecast(config.weatherApiUrl),
       error: () => {
         this.error.set('Could not load app configuration.');

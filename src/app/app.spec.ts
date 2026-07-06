@@ -26,7 +26,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const http = TestBed.inject(HttpTestingController);
-    const configRequest = http.expectOne('/app-config.json');
+    const configRequest = http.expectOne('app-config.json');
     configRequest.flush({
       weatherApiUrl: '/weatherforecast',
     });
