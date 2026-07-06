@@ -7,10 +7,16 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+Create a local `.env` file before starting the app:
+
+```bash
+WEATHER_API_URL=
+```
 
 ## Code scaffolding
 
@@ -31,7 +37,7 @@ ng generate --help
 To build the project run:
 
 ```bash
-ng build
+npm run build
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
@@ -41,8 +47,27 @@ This will compile your project and store the build artifacts in the `dist/` dire
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
 ```bash
-ng test
+npm test -- --watch=false
 ```
+
+## GitHub Pages deployment
+
+The workflow in `.github/workflows/deploy-pages.yml` runs on pushes to `master` or `main`.
+
+It performs:
+
+- dependency install with `npm ci`
+- frontend tests
+- Angular production build
+- deployment of `dist/weather-app-actions-demo/browser` to GitHub Pages
+
+Add this repository secret before running the workflow:
+
+```bash
+WEATHER_API_URL
+```
+
+The workflow injects that value into `public/app-config.json` during the build.
 
 ## Running end-to-end tests
 

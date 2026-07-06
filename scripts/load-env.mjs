@@ -23,10 +23,10 @@ if (existsSync(envPath)) {
   }
 }
 
-const weatherApiUrl = values.WEATHER_API_URL;
+const weatherApiUrl = process.env.WEATHER_API_URL || values.WEATHER_API_URL;
 
 if (!weatherApiUrl) {
-  throw new Error('Missing WEATHER_API_URL in .env');
+  throw new Error('Missing WEATHER_API_URL. Set it in .env locally or as a GitHub Actions secret.');
 }
 
 mkdirSync(dirname(outputPath), { recursive: true });
