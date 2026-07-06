@@ -3,7 +3,6 @@ name: Build, Test, and Deploy
 on:
   push:
     branches:
-      - master
       - main
   workflow_dispatch:
 
@@ -36,13 +35,9 @@ jobs:
         run: npm ci
 
       - name: Run frontend tests
-        env:
-          WEATHER_API_URL: ${{ secrets.WEATHER_API_URL }}
         run: npm test -- --watch=false
 
       - name: Build Angular app
-        env:
-          WEATHER_API_URL: ${{ secrets.WEATHER_API_URL }}
         run: npm run build -- --base-href "/${{ github.event.repository.name }}/"
 
       - name: Setup GitHub Pages

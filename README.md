@@ -1,85 +1,80 @@
-# WeatherAppActionsDemo
+# Angular Weather Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Simple Angular weather dashboard that calls a public REST API and displays forecast records in a responsive table. The app is built and deployed automatically to GitHub Pages using GitHub Actions.
 
-## Development server
+## Project Description
 
-To start a local development server, run:
+The application loads weather forecast data from:
+
+```text
+https://sampleapi20260706g3-bvdacte9b0dvhudv.canadacentral-01.azurewebsites.net/Weatherforecast
+```
+
+It displays:
+
+- Date
+- Temperature (C)
+- Temperature (F)
+- Summary
+
+The UI includes loading and error states, total forecast count, a refresh button, and row highlighting when `TemperatureC > 30`.
+
+## Angular Version
+
+Angular CLI: `21.2.7`
+
+Angular packages: `21.2.x`
+
+## Installation Steps
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Run locally:
 
 ```bash
 npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open:
 
-Create a local `.env` file before starting the app:
-
-```bash
-WEATHER_API_URL=
+```text
+http://localhost:4200/
 ```
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-npm run build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Run tests:
 
 ```bash
 npm test -- --watch=false
 ```
 
-## GitHub Pages deployment
-
-The workflow in `.github/workflows/deploy-pages.yml` runs on pushes to `master` or `main`.
-
-It performs:
-
-- dependency install with `npm ci`
-- frontend tests
-- Angular production build
-- deployment of `dist/weather-app-actions-demo/browser` to GitHub Pages
-
-Add this repository secret before running the workflow:
+Build for production:
 
 ```bash
-WEATHER_API_URL
+npm run build
 ```
 
-The workflow injects that value into `public/app-config.json` during the build.
+## Deployment
 
-## Running end-to-end tests
+GitHub Actions workflow:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```text
+.github/workflows/deploy-pages.yml
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The workflow runs on every push to `main`, installs dependencies, runs tests, builds the Angular app, and deploys the build output to GitHub Pages.
 
-## Additional Resources
+## Deployment URL
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# weather-api-github-actions
+```text
+https://davhsi.github.io/weather-api-github-actions/
+```
+
+## Repository
+
+```text
+https://github.com/davhsi/weather-api-github-actions
+```

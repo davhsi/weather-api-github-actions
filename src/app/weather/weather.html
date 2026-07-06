@@ -1,0 +1,44 @@
+<section class="weather-panel" aria-labelledby="weather-title">
+  <div class="header">
+    <div>
+      <p class="eyebrow">Weather Dashboard</p>
+      <h1 id="weather-title">Weather Forecast</h1>
+      <p class="record-count">Total Forecast Records: {{ forecasts().length }}</p>
+    </div>
+
+    <button type="button" class="refresh-button" (click)="refresh()" [disabled]="loading()">
+      Refresh
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="message">Loading...</p>
+  } @else if (error()) {
+    <p class="message error">{{ error() }}</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Temperature (C)</th>
+            <th scope="col">Temperature (F)</th>
+            <th scope="col">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (forecast of forecasts(); track forecast.date) {
+            <tr [class.hot-row]="isHot(forecast)">
+              <td data-label="Date">
+                <time [dateTime]="forecast.date">{{ forecast.date }}</time>
+              </td>
+              <td data-label="Temperature (C)">{{ forecast.temperatureC }}</td>
+              <td data-label="Temperature (F)">{{ forecast.temperatureF }}</td>
+              <td data-label="Summary">{{ forecast.summary }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
